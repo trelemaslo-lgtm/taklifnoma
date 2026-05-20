@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diyor & Jasmina - Baxt To'yi 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c5a059;
+            --dark-gold: #947438;
+            --bg-cream: #fdfbf7;
+        }
+        
+        * {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-cream);
+            color: #2d2d2d;
+            overflow-x: hidden;
+        }
+
+        .font-cursive { font-family: 'Great Vibes', cursive; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        
+        .bg-pattern {
+            background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+        }
+
+        /* Gullar to'kilishi animatsiyasi */
+        .petal {
+            position: fixed;
+            top: -10%;
+            z-index: 99;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Animatsiyalar uchun klasslar */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1.2s cubic-bezier(0.17, 0.55, 0.55, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 1.2s ease-out;
+        }
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 1.2s ease-out;
+        }
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .zoom-in {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 1.5s ease-out;
+        }
+        .zoom-in.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            color: white;
+            box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3);
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(197, 160, 89, 0.5);
+        }
+
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+            transform: translateX(-50%);
+        }
+
+        /* Pulsatsiya effekti */
+        .pulse-gold {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.4); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(197, 160, 89, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(197, 160, 89, 0); }
+        }
+    </style>
+</head>
+<body class="bg-pattern">
+
+    <!-- Gullar konteyneri -->
+    <div id="petals-container"></div>
+
+    <!-- 1. Bismillah/Sarlavha -->
+    <header class="pt-16 pb-8 text-center px-4 reveal">
+        <p class="font-serif italic text-lg text-gray-500 mb-4 tracking-widest">Bismillahir Rohmanir Rohiym</p>
+        <div class="w-24 h-px bg-gold mx-auto mb-8 opacity-50"></div>
+    </header>
+
+    <!-- 2. Asosiy Qism -->
+    <section class="relative min-h-[85vh] flex items-center justify-center px-6 overflow-hidden">
+        <div class="text-center z-10 max-w-3xl">
+            <h3 class="uppercase tracking-[0.4em] text-xs font-semibold mb-6 text-gold reveal">Taklifnoma</h3>
+            
+            <div class="zoom-in">
+                <h1 class="font-cursive text-7xl md:text-9xl text-gray-800 mb-2">Diyor</h1>
+                <p class="font-serif text-3xl text-gold italic my-4">&</p>
+                <h1 class="font-cursive text-7xl md:text-9xl text-gray-800 mb-8">Jasmina</h1>
+            </div>
+            
+            <p class="font-serif italic text-xl md:text-2xl text-gray-600 leading-relaxed max-w-xl mx-auto mb-10 reveal">
+                "Ikki qalbning visoli, ezgu niyatlar ijobati bo‘lmish oqshomda siz azizlarni hamroh ko‘rishdan behad mamnunmiz."
+            </p>
+            
+            <div class="flex items-center justify-center space-x-6 text-2xl font-light tracking-widest text-gray-500 reveal">
+                <span class="border-b border-gold pb-2">30</span>
+                <span class="text-gold">MAY</span>
+                <span class="border-b border-gold pb-2">2026</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Ota-onalar tilagi -->
+    <section class="py-24 px-6 bg-white/40 backdrop-blur-sm">
+        <div class="max-w-2xl mx-auto text-center reveal">
+            <div class="mb-8 flex justify-center space-x-2">
+                <span class="text-gold text-2xl">❧</span>
+            </div>
+            <h4 class="font-serif text-3xl mb-8 text-gold italic">Hurmatli mehmonlar!</h4>
+            <p class="text-gray-700 text-lg leading-loose mb-10">
+                Farzandlarimiz kamolini ko‘rmoq niyatida boshlagan hayot to‘ylarimizda, 
+                siz azizlarning duolaringiz va tashrifingiz biz uchun katta baxtdir. 
+                Quvonchimizga sherik bo‘ling!
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 text-sm font-semibold uppercase tracking-widest">
+                <div class="reveal-left">
+                    <p class="text-gold mb-2">Kuyovning ota-onasi:</p>
+                    <p class="text-gray-800">Xonadon egalari</p>
+                </div>
+                <div class="reveal-right">
+                    <p class="text-gold mb-2">Kelinning ota-onasi:</p>
+                    <p class="text-gray-800">Xonadon egalari</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. To'y dasturi -->
+    <section class="py-24 px-6 overflow-hidden">
+        <div class="max-w-xl mx-auto">
+            <h3 class="text-center font-serif text-4xl mb-20 text-gold reveal">To'y dasturi</h3>
+            
+            <div class="relative timeline-line space-y-20">
+                <!-- Kelish -->
+                <div class="relative flex items-center justify-between reveal-left">
+                    <div class="w-5/12 text-right pr-8">
+                        <h5 class="font-bold text-gray-800 text-lg">Mehmonlar tashrifi</h5>
+                        <p class="text-sm text-gray-500 text-right">Yaqinlarning jam bo'lishi</p>
+                    </div>
+                    <div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-gold border-4 border-white shadow-md z-10 pulse-gold"></div>
+                    <div class="w-5/12 pl-8">
+                        <span class="font-serif italic text-gold text-2xl">18:00</span>
+                    </div>
+                </div>
+
+                <!-- Marosim -->
+                <div class="relative flex items-center justify-between reveal-right">
+                    <div class="w-5/12 text-right pr-8">
+                        <span class="font-serif italic text-gold text-2xl">19:00</span>
+                    </div>
+                    <div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-gold border-4 border-white shadow-md z-10"></div>
+                    <div class="w-5/12 pl-8">
+                        <h5 class="font-bold text-gray-800 text-lg">Tantanali ochilish</h5>
+                        <p class="text-sm text-gray-500">Kelin-kuyovning kirib kelishi</p>
+                    </div>
+                </div>
+
+                <!-- Kechki ovqat -->
+                <div class="relative flex items-center justify-between reveal-left">
+                    <div class="w-5/12 text-right pr-8">
+                        <h5 class="font-bold text-gray-800 text-lg">Musiqiy shou</h5>
+                        <p class="text-sm text-gray-500 text-right">Tabriklar va tansiq taomlar</p>
+                    </div>
+                    <div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-gold border-4 border-white shadow-md z-10"></div>
+                    <div class="w-5/12 pl-8">
+                        <span class="font-serif italic text-gold text-2xl">20:30</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Manzil -->
+    <section class="py-28 px-6 bg-stone-900 text-white text-center relative overflow-hidden">
+        <div class="max-w-4xl mx-auto zoom-in">
+            <p class="uppercase tracking-[0.5em] text-xs mb-6 text-gold">Tantanali marosim manzili</p>
+            <h2 class="font-serif text-5xl mb-8 tracking-wide">"GULZORA" RESTORANI</h2>
+            <div class="w-20 h-px bg-gold mx-auto mb-8"></div>
+            <p class="text-gray-300 mb-12 text-xl leading-relaxed max-w-md mx-auto font-light">
+                Samarqand viloyati, <br>
+                Ingichka shaharchasi
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+                <a href="https://maps.google.com/maps?q=Ingichka+shaharchasi+Gulzora+restorani" target="_blank" class="w-full sm:w-auto px-12 py-4 btn-gold rounded-full font-bold inline-flex items-center justify-center">
+                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path></svg>
+                    Google Xarita
+                </a>
+                <a href="https://yandex.uz/maps/?text=Ingichka+shaharchasi+Gulzora+restorani" target="_blank" class="w-full sm:w-auto px-12 py-4 border-2 border-gold text-gold rounded-full font-bold hover:bg-gold hover:text-white transition inline-flex items-center justify-center">
+                    Yandex Xarita
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Ortga hisoblash -->
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-3xl mx-auto text-center">
+            <h4 class="font-serif text-3xl mb-12 text-gray-800 reveal">To'yimizgacha qolgan vaqt:</h4>
+            <div id="countdown" class="grid grid-cols-2 md:grid-cols-4 gap-6 reveal">
+                <div class="bg-gray-50 p-6 rounded-3xl border border-gray-100 shadow-sm transform hover:scale-105 transition-transform">
+                    <span id="days" class="block text-5xl font-bold text-gold mb-1">00</span>
+                    <span class="text-xs uppercase tracking-[0.2em] text-gray-400">Kun</span>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-3xl border border-gray-100 shadow-sm transform hover:scale-105 transition-transform">
+                    <span id="hours" class="block text-5xl font-bold text-gold mb-1">00</span>
+                    <span class="text-xs uppercase tracking-[0.2em] text-gray-400">Soat</span>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-3xl border border-gray-100 shadow-sm transform hover:scale-105 transition-transform">
+                    <span id="minutes" class="block text-5xl font-bold text-gold mb-1">00</span>
+                    <span class="text-xs uppercase tracking-[0.2em] text-gray-400">Daqiqa</span>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-3xl border border-gray-100 shadow-sm transform hover:scale-105 transition-transform">
+                    <span id="seconds" class="block text-5xl font-bold text-gold mb-1">00</span>
+                    <span class="text-xs uppercase tracking-[0.2em] text-gray-400">Soniya</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pastki qism -->
+    <footer class="py-20 border-t border-gold/10 text-center bg-gray-50 overflow-hidden">
+        <div class="mb-8 flex justify-center space-x-4 reveal">
+            <span class="text-gold text-xl opacity-40">✿</span>
+            <span class="text-gold text-2xl">✿</span>
+            <span class="text-gold text-xl opacity-40">✿</span>
+        </div>
+        <div class="zoom-in">
+            <p class="font-cursive text-5xl text-gray-800 mb-4">Diyor & Jasmina</p>
+            <p class="text-sm uppercase tracking-[0.4em] text-gray-400">31 MAY 2026 • SAMARQAND</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Gullar effekti
+        function createPetals() {
+            const container = document.getElementById('petals-container');
+            if (!container) return;
+            const petalCount = 25;
+            const symbols = ['✿', '❀', '❃', '🌸', '🍃'];
+
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.fontSize = (Math.random() * 10 + 10) + 'px';
+                petal.style.color = i % 2 === 0 ? '#c5a059' : '#ffdae0';
+                petal.style.opacity = Math.random() * 0.5 + 0.3;
+                petal.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                petal.style.animationDelay = (Math.random() * 5) + 's';
+                container.appendChild(petal);
+            }
+        }
+
+        // 2. Scroll animatsiyasi
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .zoom-in');
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', () => {
+            createPetals();
+            revealOnScroll(); 
+        });
+
+        // 3. Taymer (2026-yil 31-may)
+        const weddingInterval = setInterval(function() {
+            const weddingDate = new Date("May 31, 2026 18:00:00").getTime();
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            const daysEl = document.getElementById("days");
+            const hoursEl = document.getElementById("hours");
+            const minutesEl = document.getElementById("minutes");
+            const secondsEl = document.getElementById("seconds");
+
+            if (daysEl) daysEl.innerHTML = days < 0 ? "00" : (days < 10 ? "0" + days : days);
+            if (hoursEl) hoursEl.innerHTML = hours < 0 ? "00" : (hours < 10 ? "0" + hours : hours);
+            if (minutesEl) minutesEl.innerHTML = minutes < 0 ? "00" : (minutes < 10 ? "0" + minutes : minutes);
+            if (secondsEl) secondsEl.innerHTML = seconds < 0 ? "00" : (seconds < 10 ? "0" + seconds : seconds);
+
+            if (distance < 0) {
+                clearInterval(weddingInterval);
+                const countdownContainer = document.getElementById("countdown");
+                if(countdownContainer) {
+                    countdownContainer.innerHTML = "<p class='col-span-4 text-gold font-bold italic text-2xl animate-bounce'>BAXT TO'YI MUBORAK BO'LSIN!</p>";
+                }
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
